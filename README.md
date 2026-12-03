@@ -158,8 +158,48 @@ it can using only data already in this repository.
 - **Of the value-zone examples above,** Davante Adams and D.K. Metcalf still clearly beat
   their draft slots out-of-fold, and Aaron Jones and Michael Turner by a small margin.
   Brady, Prescott, Tyrod Taylor, and Waller do not.
-- **2026 class:** the fixed pipeline flags three WRs: Elijah Sarratt (pick 115), Ted Hurst
-  (84), and KC Concepcion (24).
+- **2026 class:** the fixed pipeline flags three WRs. See below.
+
+---
+
+## 2026 draft class
+
+The fixed pipeline from notebook 06, trained on the 2000–2020 drafts, applied to the 59
+QBs, RBs, and WRs taken in the 2026 draft. Each player gets two numbers: the historical
+hit rate for a player drafted at his slot, and his hit probability once his combine and
+college profile are added. **Surplus** is the difference. A positive surplus means the
+profile says he's a better bet than a typical player taken at the same pick. The flag
+goes to players in the top 20% of surplus at their position, the group that historically
+produced 1.55 times as many WR hits as their draft slots predicted.
+
+**Flagged as undervalued** (season stats through week 12, as of December 3, 2026):
+
+| Pos | Pick | Player | College | Team | Hit rate at pick | With profile | Surplus | 2026 so far |
+|---|---|---|---|---|---|---|---|---|
+| WR | 115 | **Elijah Sarratt** | Indiana | Ravens | 12% | 24% | +11.9 pts | 1 game: 1 catch, 13 yds |
+| WR | 84 | **Ted Hurst** | Georgia State | Buccaneers | 16% | 24% | +8.1 pts | 10 games: 19 catches, 270 yds, 3 TD |
+| WR | 24 | **KC Concepcion** | Texas A&M | Browns | 43% | 50% | +7.5 pts | 11 games: 45 catches, 520 yds, 1 TD |
+
+- **No RB clears the bar** (+2.7 pts). The closest are Eli Heidenreich (Navy, pick 230,
+  Steelers) at +2.4 and Mike Washington Jr. (Arkansas, pick 122, Raiders) at +2.1.
+  The submitted models flagged Heidenreich and Emmett Johnson (Nebraska, pick 161,
+  Chiefs; +0.3 here). Johnson has been the most productive of the group: 389 rushing
+  and 369 receiving yards with 6 TD in 11 games. Heidenreich has two games and no
+  touches.
+- **QBs all sit at about zero.** The audit found that a quarterback's profile adds nothing
+  beyond his draft slot, so the model defers to where he was picked.
+- **The largest negative surplus is Carnell Tate** (Ohio State, pick 4, Titans) at −25 pts:
+  his profile rates well below a typical fourth overall pick. He has 44 catches for 612
+  yards in 9 games.
+
+Sarratt and Concepcion skipped three combine drills, which are filled with the
+training-set median. Half a season can't show who reaches a career wAV of 32, so the
+stats are context, not validation. All 57 scored players are in
+[`data/processed/draft_2026_predictions.csv`](data/processed/draft_2026_predictions.csv).
+The code is in [notebook 06](notebooks/06_model_audit_and_fixes.ipynb), Section 10.
+[Notebook 05](notebooks/05_2026_draft_predictions.ipynb) scores the same class with the
+submitted models and includes each rookie's season stats to date. Cole Payton and Bryce Lance
+(North Dakota State) aren't scored because the college stat files only cover FBS schools.
 
 ---
 
@@ -312,6 +352,7 @@ data/
     nfl_draft_combine.csv       Combine + draft merge with career outcomes
     merged_data.csv             Intermediate merge, input to the college stats pipeline
     merged_data_with_college.csv  Final modeling dataset (5,302 players, 91 columns)
+    draft_2026_predictions.csv  2026 QB/RB/WR scores from notebook 06
   raw/
     school-conferences.txt      School → conference lookup
     college_stats/              Per-season college stat exports (gitignored — see Data)
