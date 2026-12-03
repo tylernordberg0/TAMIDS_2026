@@ -20,9 +20,9 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Raw college statistics scraped from Sports Reference.
-# Not redistributed with this repo -- see README "Data Sources" for how to
-# regenerate them with src/scrape_college_stats.py.
+# Raw college statistics exported from Sports Reference.
+# Not redistributed with this repo -- see README "Data" for how they were
+# collected and how src/college_stats_pipeline.py turns them into the dataset.
 data/raw/college_stats/
 
 # Intermediate scraper output

@@ -16,7 +16,12 @@ matplotlib==3.10.8
 seaborn==0.13.2
 
 # Data source (NFL combine + draft picks, via nflverse)
-nfl_data_py==0.3.3
+# nfl_data_py 0.3.3 declares old pandas/numpy requirements that conflict with the
+# versions above, so it is installed separately, without its dependencies:
+#   pip install --no-deps nfl_data_py==0.3.3
+# These are the dependencies it actually needs at runtime:
+appdirs==1.4.4
+pyarrow==23.0.1
 
 # College stats scraper (src/scrape_college_stats.py)
 requests==2.32.5
